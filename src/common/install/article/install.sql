@@ -46,6 +46,7 @@ CREATE TABLE `ha_article_column`
     `type` int DEFAULT 1 NULL COMMENT '栏目类型 1正常栏目 2节点链接 3外部链接',
     `node` varchar(128) DEFAULT '' NULL COMMENT '节点',
     `params` varchar(512) DEFAULT '' NULL COMMENT '节点参数',
+    `extend` text NULL COMMENT '栏目扩展配置JSON（allow_post等栏目级开关）',
     `url` varchar(512) DEFAULT '' NULL COMMENT '链接') ENGINE = InnoDB
   DEFAULT CHARSET = utf8mb4 COMMENT ='分类表';
 
