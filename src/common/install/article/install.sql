@@ -65,6 +65,7 @@ CREATE TABLE `ha_article_content`
     `uid`         int(10) UNSIGNED      NOT NULL DEFAULT '0' COMMENT '用户ID',
     `view`        int(10) UNSIGNED      NOT NULL DEFAULT '0' COMMENT '浏览量',
     `status`      tinyint(4)            NOT NULL DEFAULT '1' COMMENT '状态：0未审 1已审 2推荐',
+    `rec_lv` tinyint(3) unsigned NOT NULL DEFAULT '0' COMMENT '推荐等级：0不推荐 1栏目推荐 2父栏目推荐 3频道推荐 4频道幻灯片 5首页推荐 6首页幻灯片',
     `list`        int(10) UNSIGNED      NOT NULL DEFAULT '0' COMMENT '排序值',
     `agree`       int(10) UNSIGNED      NOT NULL DEFAULT '0' COMMENT '点赞',
     `create_time` int(10) UNSIGNED      NOT NULL DEFAULT '0' COMMENT '创建时间',
@@ -89,6 +90,7 @@ CREATE TABLE `ha_article_content_1`
     `uid`         int(10) UNSIGNED      NOT NULL DEFAULT '0' COMMENT '用户ID',
     `view`        int(10) UNSIGNED      NOT NULL DEFAULT '0' COMMENT '浏览量',
     `status`      tinyint(4)            NOT NULL DEFAULT '1' COMMENT '状态：0未审 1已审 2推荐',
+    `rec_lv` tinyint(3) unsigned NOT NULL DEFAULT '0' COMMENT '推荐等级：0不推荐 1栏目推荐 2父栏目推荐 3频道推荐 4频道幻灯片 5首页推荐 6首页幻灯片',
     `reply_num`   int(10) UNSIGNED      NOT NULL DEFAULT '0' COMMENT '评论数',
     `description` text COMMENT '简介',
     `list`        int(10) UNSIGNED      NOT NULL DEFAULT '0' COMMENT '排序值',
@@ -252,7 +254,8 @@ ALTER TABLE `ha_article_content`
     ADD KEY `ha_article_content_status_index` (`status`),
     ADD KEY `ha_article_content_list_index` (`list`),
     ADD KEY `ha_article_content_create_time_index` (`create_time`),
-    ADD KEY `ha_article_content_update_time_index` (`update_time`);
+    ADD KEY `ha_article_content_update_time_index` (`update_time`),
+    ADD KEY `idx_rec_lv` (`rec_lv`);
 
 --
 -- 表的索引 `ha_article_content_1`
@@ -268,7 +271,8 @@ ALTER TABLE `ha_article_content_1`
     ADD KEY `idx_reply_num` (`reply_num`),
     ADD KEY `idx_create_time` (`create_time`),
     ADD KEY `idx_update_time` (`update_time`),
-    ADD KEY `idx_delete_time` (`delete_time`);
+    ADD KEY `idx_delete_time` (`delete_time`),
+    ADD KEY `idx_rec_lv` (`rec_lv`);
 
 --
 -- 表的索引 `ha_article_content_1s`
